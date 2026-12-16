@@ -31,27 +31,24 @@ IBGE API (city list) ──► Python notebook ──┘                  (data 
   automatically on the next run
 - **Silver:** correct data types, invalid rows removed, city names matched to the
   official IBGE names, duplicate reviews removed, readable labels
-
+- **Gold:** There is no separate gold layer in Databricks; the Power BI model takes that role
+  
 → Pipeline details, data profiling findings and code: [databricks/README.md](databricks/README.md)
 
 **Power BI – reporting layer**
 - Connects to the silver tables in **Import** mode: the data is copied into the
   report and updated when it is refreshed
-- Power Query: the purchase timestamp is kept twice – as a date (to link to the
-  date table) and as a full timestamp (to measure durations)
-- Data model: orders and order items linked to a date table; a small table
-  drives the metric selector in the trend chart
-- Calculated columns and DAX measures for delivery stages, late orders, KPIs and targets
-- There is no separate gold layer in Databricks; the Power BI model takes that role
+- Star schema data model: two fact tables, orders (one row per order) and
+  order items (one row per product in an order), with dimension tables for
+  date, customers, products and sellers. This dashboard uses mainly orders
+  and order items
 
 ## Refresh & Automation
 - **Current state:**
   - The Databricks pipeline is started manually; each run only processes new files
-  - The IBGE city notebook is run separately
   - Power BI is refreshed manually in Power BI Desktop
-  - [add the 403 / token status, e.g. "refresh requires signing in to Databricks again"]
 - **In production:**
-  - A Databricks Job runs both steps in order (city notebook, then the pipeline) on a schedule
+  - A Databricks Job runs on a schedule
   - Power BI Service refreshes the report automatically after each run, using a
     service account instead of a personal login
 
