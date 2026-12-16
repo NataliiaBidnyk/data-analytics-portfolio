@@ -57,12 +57,12 @@ IBGE API (city list) ──► Python notebook ──┘                  (data 
 |---|---|---|
 | Delivered Orders | Distinct delivered orders, by purchase month | – |
 | On-Time Delivery Rate | Share of delivered orders delivered on or before the estimated date (calendar days) | 95% |
-| Freight to Item Ratio | [your formula, e.g. total freight ÷ total item price] | 8% [explain source] |
+| Freight to Item Ratio | Total freight ÷ total item price | 8%  |
 | Avg Days to Deliver | Average calendar days from purchase to customer delivery | – |
-| Days Late / % Over Promised | Days after the estimated date; days late ÷ promised days | – |
+| Days Late (table) | Calendar days between the estimated and the actual delivery date | – |
+| % Over Promised Time (table) | Days late ÷ promised days (purchase to estimated date) | Severity icons: >50% severe, 25–50% moderate, <25% minor |
 
 - Month-over-month changes: **percentage points (pp)** for rates, **%** for counts and averages
-- Targets are defined once as measures and reused in cards, variance and the trend line
 - "Where is time lost?" compares average stage durations for late vs. on-time orders
 
 ## Reliability & Maintenance
