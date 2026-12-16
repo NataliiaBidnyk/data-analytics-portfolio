@@ -81,8 +81,6 @@ recalculated on each run, because deduplication and joins need the complete data
 - The ID and value filters currently remove **0 rows** (checked in the profiling); they
   protect against bad rows in future files. The only rows removed on purpose are the
   610 products without a category and the duplicate reviews
-- **Pipeline expectation** on `silver_order_payments`: rows without an order ID are
-  dropped, and the number of dropped rows is shown in the pipeline's data quality metrics
 - **Fails safely:** a code error stops the pipeline before any table is changed
 
 ## Known points and improvements
