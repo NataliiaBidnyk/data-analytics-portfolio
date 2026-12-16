@@ -116,7 +116,3 @@ Databricks (Free Edition, SQL, Python), Power BI Desktop, Power Query, DAX
 | [databricks/](databricks/) | Pipeline code (setup, bronze, data profiling, silver) and documentation |
 | [images/](images/) | Dashboard screenshot |
 
-## What I learned
-[In your own words – e.g. defining a metric once, checking that parts add up to
-the whole, percentage points vs. percent]
-
