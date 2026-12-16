@@ -14,3 +14,10 @@ and late-delivery rates by Brazilian state. Data: Olist e-commerce (Kaggle).
 ## 3. Sales & transactions dashboard (Power BI, bootcamp project)
 3-page report: sales by country, transaction success rates and user activity (2021 – Q1 2022).
 → [bootcamp.pdf](bootcamp.pdf) · [Bootcamp.pbix](Bootcamp.pbix)
+
+
+### Projects
+| Project | Business question | Tools |
+|---|---|---|
+| [Telco Customer Churn Analysis](https://github.com/NataliiaBidnyk/data-analytics-portfolio/tree/main/telco-churn) | Which customers are most likely to leave, and how much revenue does churn cost? | Python (pandas, matplotlib, seaborn, SciPy) |
+| [Olist Monthly Delivery Review](https://github.com/NataliiaBidnyk/data-analytics-portfolio/tree/main/olist-delivery-performance) | Where do late deliveries lose time: payment, seller or carrier? | Databricks SQL, Power BI |
