@@ -92,5 +92,3 @@ recalculated on each run, because deduplication and joins need the complete data
   joining on zip code
 - **Products without a category** (610, 1.9%) are removed, so their order items have
   no product category in Power BI
-- **Automation:** the IBGE notebook and the pipeline are started separately. A Databricks
-  Job could run both in order on a schedule
