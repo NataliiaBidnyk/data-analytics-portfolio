@@ -63,7 +63,7 @@ duplicates, keys and value ranges (`03_bronze_data_profiling.sql`).
 | Table | Type | Main steps |
 |---|---|---|
 | `silver_orders` | Streaming table | Dates converted to timestamps; rows without order or customer ID removed |
-| `silver_order_items` | Streaming table | Prices as decimals; invalid rows removed (negative price or freight, missing IDs); `total_item_value` = price + freight |
+| `silver_order_items` | Streaming table | Prices as decimals; filters for invalid rows (negative price or freight, missing IDs) – none found in the current data, so they act as safeguards; `total_item_value` = price + freight |
 | `silver_order_payments` | Streaming table | Readable payment labels (e.g. "boleto" → "Bank Slip (Boleto)"); data quality rule on order ID (see below) |
 | `silver_order_reviews` | Materialized view | Duplicate reviews removed (ROW_NUMBER); `is_single_review` flag |
 | `silver_customers` | Materialized view | City and state matched to IBGE names; zip code padded to 5 digits |
@@ -78,6 +78,9 @@ recalculated on each run, because deduplication and joins need the complete data
 
 - **Filters** in silver remove rows with missing IDs and invalid values
   (e.g. negative prices, order item number ≤ 0)
+- The ID and value filters currently remove **0 rows** (checked in the profiling); they
+  protect against bad rows in future files. The only rows removed on purpose are the
+  610 products without a category and the duplicate reviews
 - **Pipeline expectation** on `silver_order_payments`: rows without an order ID are
   dropped, and the number of dropped rows is shown in the pipeline's data quality metrics
 - **Fails safely:** a code error stops the pipeline before any table is changed
