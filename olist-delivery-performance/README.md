@@ -67,33 +67,31 @@ IBGE API (city list) ──► Python notebook ──┘                  (data 
 
 ## Reliability & Maintenance
 **In Databricks:**
-- Every bronze table was profiled before cleaning (missing values, duplicates,
-  keys, value ranges); the findings decided the silver rules
-- Silver filters remove rows with missing IDs or invalid values (e.g. negative prices)
-- A pipeline data quality rule drops payments without an order ID and counts them
-- A code error stops the pipeline before any table is changed
+- During development, every bronze table was checked once for missing values,
+  duplicates and wrong values; the results became the silver cleaning rules
+- Silver filters skip rows with missing IDs or invalid values (e.g. negative prices).
+  They skip 0 rows in the current data, and skipped rows stay in bronze
+- Limitation: skipped rows are not reported (only payments has a rule that counts
+  them, visible in the pipeline). Next step: counting rules on all silver tables
+  and an email alert when rows are dropped
 
 **In Power BI (checks done during development):**
-- Stage durations reconciled: payment + seller + carrier = total delivery time
-- Found and fixed inconsistent "late" definitions (date vs. date-time comparison).
-  On-time delivery for May 2018 changed from 91.76% to 93.44% after the fix
-- Found a duration column that used a date-only purchase field instead of the full
-  timestamp (gap up to ~0.8 days per order); fixed
-- Blank dates are handled explicitly (shown as blank, not 0)
+- Numbers checked during development: the delivery stages add up to the total
+  delivery time, and KPI values were recalculated by hand for sample orders
+- Defined "late" by calendar date, not date and time: orders delivered on the
+  promised day count as on time. This raised on-time delivery for May 2018
+  from 91.76% to 93.44%
 
 **Known limitations:**
-- Only delivered orders are included: 96,478 of 99,441 orders (97%). The other 2,963
-  (shipped, canceled, unavailable, etc.) are excluded
-- Products without a category (610, 1.9%) are removed in the silver layer, so their
-  order items have no product category in the dashboard
+- Orders that never arrived (2,963 of 99,441, about 3%: canceled, unavailable,
+  still shipping) are not part of the on-time rate, so it does not show undelivered
+  orders. A separate KPI (e.g. % of orders not delivered) would cover this
 - Many orders show a delivery date of 19/09/2017, which suggests a batch status update;
   their real delivery date is unknown, which inflates delay figures for those months
 - The first months (2016) have very few orders, so rates are unreliable there
 - The most recent months may look better than reality, because late orders
   were not yet delivered when the data ends
 
-**In production:** refresh failure alerts in Power BI Service, plus row-count and
-blank-date checks after each refresh.
 
 ## Business Value
 Designed to replace a manual monthly review: in one page the manager sees whether
@@ -101,7 +99,7 @@ the target was met, the trend over time, and whether delays come from sellers or
 carriers. Example insight: late orders spend about [6×] longer in carrier transit
 than on-time orders, while seller handling changes little, which points to carrier
 performance as the main lever.
-*(Portfolio project – no measured time savings.)*
+
 
 ## Tools
 Databricks (Free Edition, SQL, Python), Power BI Desktop, Power Query, DAX
